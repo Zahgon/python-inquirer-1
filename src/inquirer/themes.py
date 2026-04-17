@@ -27,7 +27,7 @@ def load_theme_from_json(json_theme):
 
     Color values should be string representing valid blessings.Terminal colors.
     """
-    return load_theme_from_dict(json.loads(json_theme))
+    pass
 
 
 def load_theme_from_dict(dict_theme):
@@ -48,25 +48,7 @@ def load_theme_from_dict(dict_theme):
 
     Color values should be string representing valid blessings.Terminal colors.
     """
-    t = Default()
-    for question_type, settings in dict_theme.items():
-        if question_type not in vars(t):
-            raise errors.ThemeError(
-                "Error while parsing theme. Question type " "`{}` not found or not customizable.".format(question_type)
-            )
-
-        # calculating fields of namedtuple, hence the filtering
-        question_fields = list(filter(lambda x: not x.startswith("_"), vars(getattr(t, question_type))))
-
-        for field, value in settings.items():
-            if field not in question_fields:
-                raise errors.ThemeError(
-                    "Error while parsing theme. Field "
-                    "`{}` invalid for question type `{}`".format(field, question_type)
-                )
-            actual_value = getattr(term, value) or value
-            setattr(getattr(t, question_type), field, actual_value)
-    return t
+    pass
 
 
 class Theme:

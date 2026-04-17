@@ -21,14 +21,7 @@ class Checkbox(BaseConsoleRender):
         except KeyError:
             return ""
 
-    def default_choices(self):
-        default = self.question.default or []
-        return default + self.locked
 
-    @property
-    def is_long(self):
-        choices = self.question.choices or []
-        return len(choices) >= MAX_OPTIONS_DISPLAYED_AT_ONCE
 
     def get_options(self):
         choices = self.question.choices or []

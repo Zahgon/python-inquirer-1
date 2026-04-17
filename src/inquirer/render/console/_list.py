@@ -12,10 +12,6 @@ class List(BaseConsoleRender):
         super().__init__(*args, **kwargs)
         self.current = self._current_index()
 
-    @property
-    def is_long(self):
-        choices = self.question.choices or []
-        return len(choices) >= MAX_OPTIONS_DISPLAYED_AT_ONCE
 
     def get_hint(self):
         try:
@@ -93,8 +89,3 @@ class List(BaseConsoleRender):
         if pressed == key.CTRL_C:
             raise KeyboardInterrupt()
 
-    def _current_index(self):
-        try:
-            return self.question.choices.index(self.question.default)
-        except ValueError:
-            return 0

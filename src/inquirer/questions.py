@@ -76,26 +76,10 @@ class Question:
             self._choices.append(choice)
             return len(self._choices) - 1
 
-    @property
-    def ignore(self):
-        return bool(self._solve(self._ignore))
 
-    @property
-    def message(self):
-        return self._solve(self._message)
 
-    @property
-    def default(self):
-        return self.answers.get(self.name) or self._solve(self._default)
 
-    @property
-    def choices_generator(self):
-        for choice in self._solve(self._choices):
-            yield (TaggedValue(*choice) if isinstance(choice, tuple) and len(choice) == 2 else choice)
 
-    @property
-    def choices(self):
-        return list(self.choices_generator)
 
     def validate(self, current):
         try:

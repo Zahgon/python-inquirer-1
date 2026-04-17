@@ -179,10 +179,4 @@ class ConsoleRender:
     def clear_eos(self):
         print(self.terminal.clear_eos(), end="")
 
-    @property
-    def width(self):
-        return self.terminal.width or 80
 
-    @property
-    def height(self):
-        return self.terminal.width or 24
